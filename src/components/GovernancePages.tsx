@@ -22,6 +22,10 @@ import {
   UserCheck,
   Workflow,
 } from 'lucide-react';
+import {
+  PLATFORM_CATEGORY_COUNT,
+  PLATFORM_TOTAL_MODULES,
+} from '../data/platformData';
 
 export type PageRoute = 'home' | 'security' | 'trust' | 'privacy' | 'contact';
 
@@ -168,7 +172,7 @@ export const SecurityPage: React.FC<{
       layer: '02 · Application & Interoperability Layer',
       items: [
         'Schema-validated FHIR / HL7 and webhook payload exchange',
-        'Authorized telemetry ingestion from certified sensors via Health Device Hub',
+        'Authorized telemetry ingestion from connected sensors via Health Device Hub',
         'Scoped connector governance for HRIS, HIS/EMR, and partner integrations',
       ],
     },
@@ -337,7 +341,7 @@ export const TrustPage: React.FC<{
     },
     {
       icon: Cpu,
-      title: 'Certified device interoperability',
+      title: 'Authorized device interoperability',
       description:
         'Health Device Hub normalizes medical and lifestyle telemetry into structured, auditable longitudinal records for remote monitoring and coaching.',
     },
@@ -367,7 +371,7 @@ export const TrustPage: React.FC<{
         activePage="trust"
         eyebrow="Platform Trust · GOQii HealthEngage"
         title="Built for mission-critical healthcare operations at scale."
-        subtitle="Interoperable architecture, flexible regional deployment, and transparent operational governance across all 7 platform categories and 60+ modules."
+        subtitle={`Interoperable architecture, flexible regional deployment, and transparent operational governance across all ${PLATFORM_CATEGORY_COUNT} platform categories and ${PLATFORM_TOTAL_MODULES} unique modules.`}
         badges={[
           'FHIR / HL7 Standards-ready',
           'Cloud · Hybrid · Region-bound',
@@ -652,13 +656,13 @@ export const ContactPage: React.FC<{
       track: 'Platform Briefing',
       icon: Layers,
       description:
-        'Schedule a technical and architectural walkthrough across our 7 platform categories and 60+ modules.',
+        `Schedule a technical and architectural walkthrough across our ${PLATFORM_CATEGORY_COUNT} platform categories and ${PLATFORM_TOTAL_MODULES} unique modules.`,
     },
     {
       track: 'Ecosystem Partnerships',
       icon: Handshake,
       description:
-        'Collaborate across HIS/EMR integrations, certified medical devices, and digital health partner builds.',
+        'Collaborate across HIS/EMR integrations, authorized medical devices, and digital health partner builds.',
     },
     {
       track: 'Security & Compliance',
@@ -966,16 +970,14 @@ export const ContactPage: React.FC<{
                         onChange={(e) => setIndustry(e.target.value)}
                         className="w-full px-3.5 py-2.5 text-sm bg-[#F8FAFB] border border-[#E8EDF2] rounded-lg text-[#0F172A] focus:outline-none focus:border-[#2BC48A] focus:bg-white"
                       >
+                        <option value="Employers">Employers</option>
+                        <option value="Hospitals & Health Systems">
+                          Hospitals &amp; Health Systems
+                        </option>
                         <option value="Insurers">Insurers</option>
-                        <option value="Hospitals & Clinics">
-                          Hospitals & Clinics
-                        </option>
                         <option value="Pharma">Pharma</option>
-                        <option value="Employers / Corporate Wellness">
-                          Employers / Corporate Wellness
-                        </option>
-                        <option value="Health Platforms / Digital Partners">
-                          Health Platforms / Digital Partners
+                        <option value="Digital Health Partners">
+                          Digital Health Partners
                         </option>
                       </select>
                     </div>

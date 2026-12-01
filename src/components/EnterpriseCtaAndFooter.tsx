@@ -2,8 +2,10 @@ import React, { useState } from 'react';
 import {
   ArrowRight,
   CalendarCheck,
+  Code2,
   Handshake,
   Layers,
+  Lock,
   Rocket,
   ShieldCheck,
   TrendingUp,
@@ -85,7 +87,7 @@ export const EnterpriseCtaSection: React.FC<EnterpriseCtaAndFooterProps> = ({
 
             <p className="text-sm sm:text-base text-[#334155] leading-[1.68] max-w-lg">
               Explore how GOQii HealthEngage can power your health, care and
-              engagement programmes — at scale, with measurable impact.
+              engagement programs — at scale, with measurable impact.
             </p>
 
             {/* Primary & Secondary Action Buttons */}
@@ -95,20 +97,19 @@ export const EnterpriseCtaSection: React.FC<EnterpriseCtaAndFooterProps> = ({
                 onClick={() => onOpenContact('briefing')}
                 className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3.5 text-sm font-semibold text-white bg-[#008C54] hover:bg-[#007446] active:bg-[#00613A] rounded-xl transition-colors sm:whitespace-nowrap cursor-pointer shadow-[0_10px_24px_rgba(0,140,84,0.22)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#008C54]"
               >
-                <span>Talk to Our Enterprise Team</span>
+                <span>Request a Briefing</span>
                 <ArrowRight
                   className="w-4 h-4 group-hover:translate-x-0.5 transition-transform shrink-0"
                   strokeWidth={2}
                 />
               </button>
 
-              <button
-                type="button"
-                onClick={() => onOpenContact('partnership')}
-                className="w-full sm:w-auto inline-flex items-center justify-center px-5 sm:px-6 py-3.5 text-sm font-semibold text-[#0F172A] bg-white hover:bg-[#F3FBF7] border border-[#2BC48A] rounded-xl transition-colors text-center sm:whitespace-nowrap cursor-pointer shadow-2xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#059669]"
+              <a
+                href="#module-architecture"
+                className="w-full sm:w-auto inline-flex items-center justify-center px-5 sm:px-6 py-3.5 text-sm font-semibold text-[#0F172A] bg-white hover:bg-[#F3FBF7] border border-[#2BC48A] rounded-xl transition-colors text-center sm:whitespace-nowrap shadow-2xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#059669]"
               >
-                Explore Partnership Opportunities
-              </button>
+                Explore Platform
+              </a>
             </div>
 
             {/* Bottom 3-Column Proof Strip */}
@@ -226,20 +227,20 @@ export const EnterpriseCtaSection: React.FC<EnterpriseCtaAndFooterProps> = ({
 
 const FOOTER_PLATFORM_LINKS = [
   { label: 'Care', href: '#category-01' },
-  { label: 'Remote Monitoring', href: '#category-02' },
-  { label: 'Engagement', href: '#category-03' },
+  { label: 'RPM', href: '#category-02' },
+  { label: 'Engage', href: '#category-03' },
   { label: 'Insurance', href: '#category-04' },
   { label: 'Pharma', href: '#category-05' },
   { label: 'Data & AI', href: '#category-06' },
-  { label: 'Platform & Ecosystem', href: '#category-07' },
+  { label: 'Platform', href: '#category-07' },
 ];
 
 const FOOTER_INDUSTRY_LINKS = [
   { label: 'Employers', href: '#industries' },
-  { label: 'Hospitals & Clinics', href: '#industries' },
+  { label: 'Hospitals & Health Systems', href: '#industries' },
   { label: 'Insurers', href: '#industries' },
   { label: 'Pharma', href: '#industries' },
-  { label: 'Digital Partners', href: '#industries' },
+  { label: 'Digital Health Partners', href: '#industries' },
 ];
 
 const FOOTER_RESOURCE_LINKS: {
@@ -350,7 +351,7 @@ export const Footer: React.FC<FooterProps> = ({
             </a>
 
             <p className="text-[13px] sm:text-sm text-slate-200/90 leading-[1.6] max-w-[250px]">
-              The Enterprise Platform for Preventive, Connected and Personalised
+              The Enterprise Platform for Preventive, Connected and Personalized
               Healthcare
             </p>
 
@@ -563,44 +564,47 @@ export const Footer: React.FC<FooterProps> = ({
               onClick={(e) => handleRouteLink(e, 'trust')}
               className="sm:pl-3.5 hover:text-[#2BC48A] transition-colors"
             >
-              Compliance
+              Trust &amp; Architecture
             </a>
           </nav>
 
-          {/* HIPAA, SOC 2 Type II, ISO 27001 Badges */}
+          {/* Verified Security Architecture & Interoperability Readiness Indicators */}
           <div className="flex flex-wrap items-center gap-4 sm:gap-0 sm:divide-x sm:divide-white/20">
-            {/* HIPAA Compliant */}
-            <div className="flex items-center gap-2 sm:pr-4">
-              <svg viewBox="0 0 28 32" className="w-6 h-7 text-white shrink-0" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-                <path d="M14 2L25 6.5V15C25 22 20 27.5 14 30C8 27.5 3 22 3 15V6.5L14 2Z" />
-                <path d="M14 8V22" strokeLinecap="round" />
-                <path d="M10.5 12C12 10.5 16 10.5 17.5 12C18.5 13 10.5 15 11.5 16.5C12.5 17.8 16.5 17.8 16.5 19" strokeLinecap="round" />
-              </svg>
+            <a
+              href="/security"
+              onClick={(e) => handleRouteLink(e, 'security')}
+              className="flex items-center gap-2 sm:pr-4 hover:text-[#2BC48A] transition-colors"
+            >
+              <Lock className="w-5 h-5 text-[#2BC48A] shrink-0" strokeWidth={1.75} aria-hidden="true" />
               <div className="leading-tight">
-                <div className="text-xs font-bold text-white">HIPAA</div>
-                <div className="text-[11px] text-slate-300">Compliant</div>
+                <div className="text-xs font-bold text-white">Multi-Tenant</div>
+                <div className="text-[11px] text-slate-300">Isolation</div>
               </div>
-            </div>
+            </a>
 
-            {/* SOC 2 Type II */}
-            <div className="flex items-center gap-2 sm:px-4">
-              <ShieldCheck className="w-6 h-6 text-white shrink-0" strokeWidth={1.75} aria-hidden="true" />
+            <a
+              href="/security"
+              onClick={(e) => handleRouteLink(e, 'security')}
+              className="flex items-center gap-2 sm:px-4 hover:text-[#2BC48A] transition-colors"
+            >
+              <ShieldCheck className="w-5 h-5 text-[#2BC48A] shrink-0" strokeWidth={1.75} aria-hidden="true" />
               <div className="leading-tight">
-                <div className="text-xs font-bold text-white">SOC 2</div>
-                <div className="text-[11px] text-slate-300">Type II</div>
+                <div className="text-xs font-bold text-white">Role-Based</div>
+                <div className="text-[11px] text-slate-300">Access Control</div>
               </div>
-            </div>
+            </a>
 
-            {/* ISO 27001 */}
-            <div className="flex items-center gap-2 sm:pl-4">
-              <div className="w-7 h-7 rounded-full border border-white/80 flex items-center justify-center text-[9px] font-bold text-white shrink-0">
-                ISO
-              </div>
+            <a
+              href="/trust"
+              onClick={(e) => handleRouteLink(e, 'trust')}
+              className="flex items-center gap-2 sm:pl-4 hover:text-[#2BC48A] transition-colors"
+            >
+              <Code2 className="w-5 h-5 text-[#2BC48A] shrink-0" strokeWidth={1.75} aria-hidden="true" />
               <div className="leading-tight">
-                <div className="text-xs font-bold text-white">ISO</div>
-                <div className="text-[11px] text-slate-300 tabular-nums">27001</div>
+                <div className="text-xs font-bold text-white">FHIR / HL7</div>
+                <div className="text-[11px] text-slate-300">Standards-Ready</div>
               </div>
-            </div>
+            </a>
           </div>
         </div>
       </div>

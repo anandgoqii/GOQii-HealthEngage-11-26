@@ -6,9 +6,14 @@ import {
   HeartPulse,
   Layers,
   LayoutGrid,
-  MessageSquare,
 } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
+import {
+  PLATFORM_AVAILABLE_MODULES,
+  PLATFORM_CATEGORY_COUNT,
+  PLATFORM_COMING_SOON_MODULES,
+  PLATFORM_TOTAL_MODULES,
+} from '../data/platformData';
 
 interface HeroSectionProps {
   onOpenContact: (mode: 'briefing' | 'partnership') => void;
@@ -95,34 +100,30 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <p className="text-[15px] sm:text-base text-[#334155] leading-[1.68] max-w-[50ch] pt-1">
               GOQii HealthEngage connects care, monitoring, engagement,
               insurance, pharma and AI in one flexible platform — built for
-              healthcare organisations, insurers and digital health partners.
+              healthcare organizations, insurers and digital health partners.
             </p>
 
             {/* Primary & Secondary CTAs */}
             <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-1">
-              <a
-                href="#module-architecture"
-                onClick={handleExplorePlatform}
-                className="group inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-semibold text-white bg-[#009959] hover:bg-[#00824B] active:bg-[#006F3F] rounded-xl transition-all duration-150 whitespace-nowrap shrink-0 shadow-[0_8px_20px_rgba(0,153,89,0.22)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F172A]"
+              <button
+                type="button"
+                onClick={() => onOpenContact('briefing')}
+                className="group inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-semibold text-white bg-[#009959] hover:bg-[#00824B] active:bg-[#006F3F] rounded-xl transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer shadow-[0_8px_20px_rgba(0,153,89,0.22)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F172A]"
               >
-                <span>Explore Platform</span>
+                <span>Request a Briefing</span>
                 <ArrowRight
                   className="w-4 h-4 group-hover:translate-x-0.5 transition-transform duration-150"
                   strokeWidth={2}
                 />
-              </a>
-
-              <button
-                type="button"
-                onClick={() => onOpenContact('briefing')}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-semibold text-[#0F172A] bg-white border border-[#CBD5E1] hover:border-[#009959] hover:bg-[#F8FAFB] rounded-xl transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer shadow-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#009959]"
-              >
-                <MessageSquare
-                  className="w-4 h-4 text-[#0F172A]"
-                  strokeWidth={1.75}
-                />
-                <span>Talk to Us</span>
               </button>
+
+              <a
+                href="#module-architecture"
+                onClick={handleExplorePlatform}
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-semibold text-[#0F172A] bg-white border border-[#CBD5E1] hover:border-[#009959] hover:bg-[#F8FAFB] rounded-xl transition-colors duration-150 whitespace-nowrap shrink-0 shadow-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#009959]"
+              >
+                <span>Explore Platform</span>
+              </a>
             </div>
           </div>
 
@@ -175,7 +176,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               />
               <div className="flex items-baseline gap-2">
                 <span className="text-2xl sm:text-[28px] font-bold text-[#0F172A] tabular-nums tracking-tight">
-                  7
+                  {PLATFORM_CATEGORY_COUNT}
                 </span>
                 <span className="text-sm font-medium text-[#334155]">
                   Platform categories
@@ -189,12 +190,17 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 className="w-6 h-6 text-[#059669] shrink-0"
                 strokeWidth={1.85}
               />
-              <div className="flex items-baseline gap-2">
-                <span className="text-2xl sm:text-[28px] font-bold text-[#0F172A] tabular-nums tracking-tight">
-                  60+
-                </span>
-                <span className="text-sm font-medium text-[#334155]">
-                  Modules &amp; services
+              <div className="flex flex-col items-center sm:items-start">
+                <div className="flex items-baseline gap-2">
+                  <span className="text-2xl sm:text-[28px] font-bold text-[#0F172A] tabular-nums tracking-tight">
+                    {PLATFORM_TOTAL_MODULES}
+                  </span>
+                  <span className="text-sm font-medium text-[#334155]">
+                    Unique modules
+                  </span>
+                </div>
+                <span className="text-[11px] font-medium text-[#64748B] tabular-nums">
+                  {PLATFORM_AVAILABLE_MODULES} available · {PLATFORM_COMING_SOON_MODULES} upcoming
                 </span>
               </div>
             </div>

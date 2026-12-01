@@ -1,17 +1,11 @@
 import React, { useState } from 'react';
 import {
   Brain,
-  Code2,
-  Database,
-  FileCode2,
   HeartPulse,
   Layers,
-  Lock,
   Monitor,
   Pill,
-  Settings,
   ShieldCheck,
-  Smartphone,
   Users,
 } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
@@ -21,7 +15,7 @@ interface SideCapabilityCard {
   title: string;
   description: string;
   targetCategoryId: string;
-  layerTarget: 'app' | 'data';
+  layerTarget: 'app' | 'data' | 'services';
   icon: React.ComponentType<{ className?: string; strokeWidth?: number }>;
   iconBg: string;
   iconColor: string;
@@ -31,7 +25,7 @@ const LEFT_CARDS: SideCapabilityCard[] = [
   {
     id: 'care',
     title: 'Care',
-    description: 'Digital care delivery and personalised care programs',
+    description: 'Digital care delivery and personalized care programs',
     targetCategoryId: 'category-01',
     layerTarget: 'app',
     icon: HeartPulse,
@@ -40,8 +34,8 @@ const LEFT_CARDS: SideCapabilityCard[] = [
   },
   {
     id: 'rpm',
-    title: 'Remote (RPM)',
-    description: 'Continuous monitoring and real-time insights',
+    title: 'RPM',
+    description: 'Continuous remote monitoring and real-time clinical insights',
     targetCategoryId: 'category-02',
     layerTarget: 'app',
     icon: Monitor,
@@ -49,9 +43,9 @@ const LEFT_CARDS: SideCapabilityCard[] = [
     iconColor: 'text-[#0284C7]',
   },
   {
-    id: 'engagement',
-    title: 'Engagement',
-    description: 'Habit drives, coaching and member support',
+    id: 'engage',
+    title: 'Engage',
+    description: 'Habit journeys, structured coaching and member support',
     targetCategoryId: 'category-03',
     layerTarget: 'app',
     icon: Users,
@@ -64,7 +58,7 @@ const RIGHT_CARDS: SideCapabilityCard[] = [
   {
     id: 'insurance',
     title: 'Insurance',
-    description: 'Health programs, risk insights and better outcomes',
+    description: 'Health programs, risk insights and policyholder engagement',
     targetCategoryId: 'category-04',
     layerTarget: 'app',
     icon: ShieldCheck,
@@ -74,7 +68,7 @@ const RIGHT_CARDS: SideCapabilityCard[] = [
   {
     id: 'pharma',
     title: 'Pharma',
-    description: 'Patient support programs and therapy management',
+    description: 'Patient support programs and therapy adherence workflows',
     targetCategoryId: 'category-05',
     layerTarget: 'app',
     icon: Pill,
@@ -92,6 +86,18 @@ const RIGHT_CARDS: SideCapabilityCard[] = [
     iconColor: 'text-[#2563EB]',
   },
 ];
+
+const PLATFORM_BASE_CARD: SideCapabilityCard = {
+  id: 'platform',
+  title: 'Platform',
+  description:
+    'APIs, Health Device Hub, partner integrations, FHIR/HL7 standards and multi-tenant control',
+  targetCategoryId: 'category-07',
+  layerTarget: 'services',
+  icon: Layers,
+  iconBg: 'bg-[#E8F8F0] border-[#CDECE0]',
+  iconColor: 'text-[#158059]',
+};
 
 interface StackLayerSpec {
   id: 'app' | 'data' | 'integration' | 'services';
@@ -149,16 +155,6 @@ const STACK_LAYERS: StackLayerSpec[] = [
     rightFill: 'url(#stack-app-right)',
     strokeColor: '#158059',
   },
-];
-
-const BOTTOM_INFRA_ITEMS = [
-  { label: 'Data & AI', icon: Database, href: '#category-06' },
-  { label: 'Automation', icon: Settings, href: '#category-03' },
-  { label: 'APIs', icon: Code2, href: '#category-07' },
-  { label: 'Devices', icon: Smartphone, href: '#category-07' },
-  { label: 'Control', icon: ShieldCheck, href: '#category-07' },
-  { label: 'FHIR / HL7 ready', icon: FileCode2, href: '#platform-categories' },
-  { label: 'Enterprise security', icon: Lock, href: '#platform-categories' },
 ];
 
 function buildIsometricSlabPaths(y0: number, thickness: number) {
@@ -655,29 +651,45 @@ export const PlatformArchitectureSection: React.FC = () => {
           </div>
         </div>
 
-        {/* Bottom Floating White Infrastructure Bar */}
-        <div className="relative z-30 mt-10 lg:mt-12 bg-white/95 backdrop-blur-xs border border-[#E8EDF2] rounded-2xl shadow-[0_12px_36px_rgba(15,23,42,0.06)] px-5 py-4 sm:py-5">
-          <div className="flex flex-wrap lg:flex-nowrap items-center justify-center lg:justify-between gap-x-4 gap-y-3 lg:gap-x-0 lg:divide-x lg:divide-[#E2E8F0]">
-            {BOTTOM_INFRA_ITEMS.map((item, idx) => {
-              const ItemIcon = item.icon;
-              return (
-                <a
-                  key={item.label}
-                  href={item.href}
-                  onClick={(e) => handleAnchorScroll(e, item.href)}
-                  className={`inline-flex items-center justify-center gap-1.5 xl:gap-2 text-xs xl:text-[13px] font-medium text-[#0F172A] hover:text-[#059669] transition-colors whitespace-nowrap lg:px-2 xl:px-3.5 lg:flex-1 ${
-                    idx === 0 ? 'lg:pl-0' : ''
-                  } ${idx === BOTTOM_INFRA_ITEMS.length - 1 ? 'lg:pr-0' : ''}`}
-                >
-                  <ItemIcon
-                    className="w-4 h-4 text-[#0F172A] shrink-0"
-                    strokeWidth={1.75}
-                  />
-                  <span>{item.label}</span>
-                </a>
-              );
-            })}
+        {/* 7th Category Anchor Card: Platform & Ecosystem Foundation */}
+        <div className="relative z-20 mt-6 lg:mt-8 max-w-xl mx-auto">
+          <div className="hidden lg:flex justify-center pb-1" aria-hidden="true">
+            <span className="w-px h-5 bg-[#4ADE80]" />
           </div>
+          {(() => {
+            const BaseIcon = PLATFORM_BASE_CARD.icon;
+            const isHighlighted =
+              activeLayer === 'services' || activeLayer === 'integration';
+            return (
+              <a
+                href={`#${PLATFORM_BASE_CARD.targetCategoryId}`}
+                onClick={(e) =>
+                  handleAnchorScroll(e, PLATFORM_BASE_CARD.targetCategoryId)
+                }
+                onMouseEnter={() => setActiveLayer('services')}
+                onMouseLeave={() => setActiveLayer(null)}
+                className={`group flex items-center gap-4 bg-white/95 backdrop-blur-xs border rounded-2xl p-4 sm:p-5 shadow-[0_8px_24px_rgba(15,23,42,0.05)] transition-all duration-150 ${
+                  isHighlighted
+                    ? 'border-[#2BC48A] shadow-[0_10px_28px_rgba(43,196,138,0.14)]'
+                    : 'border-[#E8EDF2] hover:border-[#2BC48A]'
+                }`}
+              >
+                <span
+                  className={`w-12 h-12 rounded-full border flex items-center justify-center shrink-0 transition-transform duration-150 group-hover:scale-105 ${PLATFORM_BASE_CARD.iconBg} ${PLATFORM_BASE_CARD.iconColor}`}
+                >
+                  <BaseIcon className="w-5 h-5" strokeWidth={1.85} />
+                </span>
+                <div className="min-w-0">
+                  <div className="text-[15px] font-bold text-[#0F172A]">
+                    {PLATFORM_BASE_CARD.title}
+                  </div>
+                  <p className="text-xs text-[#475569] leading-relaxed mt-0.5">
+                    {PLATFORM_BASE_CARD.description}
+                  </p>
+                </div>
+              </a>
+            );
+          })()}
         </div>
       </div>
     </section>

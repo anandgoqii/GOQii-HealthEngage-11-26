@@ -107,13 +107,13 @@ export const Header: React.FC<HeaderProps> = ({
       {isScrolled && <div className="h-[68px]" aria-hidden="true" />}
 
       <header
-        className={`w-full transition-[transform,opacity] duration-200 ease-out border-b border-[#E8EDF2] ${
+        className={`w-full transition-[transform,opacity] duration-200 ease-out border-b border-[#E8EDF2] print:static ${
           isScrolled
             ? 'fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md'
             : 'relative z-40 bg-white'
         } ${
           isHidden
-            ? '-translate-y-full opacity-0 pointer-events-none'
+            ? '-translate-y-full opacity-0 pointer-events-none print:translate-y-0 print:opacity-100'
             : 'translate-y-0 opacity-100'
         }`}
       >
@@ -171,7 +171,7 @@ export const Header: React.FC<HeaderProps> = ({
                 onClick={() => onOpenContact('briefing')}
                 className="inline-flex items-center justify-center px-4 py-2 text-sm font-semibold text-[#0F172A] bg-[#2BC48A] hover:bg-[#24B07B] active:bg-[#1E9B6C] rounded-xl transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F172A]"
               >
-                Talk to Us
+                Request a Briefing
               </button>
             </div>
 
@@ -227,7 +227,7 @@ export const Header: React.FC<HeaderProps> = ({
                   }}
                   className="px-4 py-2.5 text-sm font-semibold text-[#0F172A] bg-[#2BC48A] hover:bg-[#24B07B] rounded-xl transition-colors text-center cursor-pointer"
                 >
-                  Talk to Us
+                  Request a Briefing
                 </button>
               </div>
             </div>

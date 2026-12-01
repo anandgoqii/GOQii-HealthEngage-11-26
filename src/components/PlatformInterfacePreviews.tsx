@@ -13,6 +13,10 @@ import {
   getModuleIcon,
   getModuleVisual,
 } from '../data/moduleVisuals';
+import {
+  PLATFORM_CATEGORY_COUNT,
+  PLATFORM_TOTAL_MODULES,
+} from '../data/platformData';
 
 interface CategoryPreviewProps {
   categoryId: string;
@@ -312,7 +316,7 @@ export const CategoryInterfacePreview: React.FC<CategoryPreviewProps> = ({
             {renderModuleRow(
               'medicine-order-fulfillment',
               'Medicine Order & Fulfillment',
-              'Order and fulfil medicines · Pharmacy & ePharmacy',
+              'Order and fulfill medicines · Pharmacy & ePharmacy',
               'Coming Soon',
               false
             )}
@@ -568,7 +572,7 @@ export const HeroWorkspaceFrame: React.FC<HeroWorkspaceFrameProps> = ({
             </span>
           </div>
           <span className="text-[11px] font-medium text-slate-300 tabular-nums whitespace-nowrap shrink-0">
-            7 Categories · 60+ Modules
+            {PLATFORM_CATEGORY_COUNT} Categories · {PLATFORM_TOTAL_MODULES} Modules
           </span>
         </div>
       )}

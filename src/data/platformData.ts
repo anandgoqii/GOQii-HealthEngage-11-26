@@ -68,63 +68,8 @@ export interface IndustryItem {
 
 export const HERO_STATS: HeroStat[] = [
   { value: '7', label: 'Platform categories' },
-  { value: '60+', label: 'Modules & services' },
+  { value: '61', label: 'Unique modules' },
   { value: 'FHIR/HL7', label: 'Standards-ready' },
-];
-
-export const APPLICATION_LAYER_ITEMS: ApplicationLayerMetric[] = [
-  {
-    id: 'app-care',
-    label: 'Care',
-    countLabel: '34 modules',
-    targetCategoryId: 'category-01',
-    description: 'Clinic workspaces, case plans, and provider routing',
-  },
-  {
-    id: 'app-rpm',
-    label: 'RPM',
-    countLabel: '3 modules',
-    targetCategoryId: 'category-02',
-    description: 'Between-visit vitals and threshold alerting',
-  },
-  {
-    id: 'app-engage',
-    label: 'Engage',
-    countLabel: '29 modules',
-    targetCategoryId: 'category-03',
-    description: 'Omnichannel outreach, lifestyle tools, and loyalty',
-  },
-  {
-    id: 'app-insurance',
-    label: 'Insurance',
-    countLabel: '14 modules',
-    targetCategoryId: 'category-04',
-    description: 'Policyholder CRM and service resolution',
-  },
-  {
-    id: 'app-pharma',
-    label: 'Pharma',
-    countLabel: '24 modules',
-    targetCategoryId: 'category-05',
-    description: 'Therapy education and medicine fulfillment',
-  },
-  {
-    id: 'app-ai',
-    label: 'AI',
-    countLabel: '26 modules',
-    targetCategoryId: 'category-06',
-    description: 'Data pipelines, camera vitals, and clinical copilots',
-  },
-];
-
-export const FOUNDATION_LAYER_ITEMS: string[] = [
-  'Data & AI',
-  'Automation',
-  'APIs',
-  'Devices',
-  'Control',
-  'FHIR / HL7 ready',
-  'Enterprise security',
 ];
 
 export const PLATFORM_ARCHITECTURE_PILLARS: ArchitecturePillar[] = [
@@ -137,16 +82,16 @@ export const PLATFORM_ARCHITECTURE_PILLARS: ArchitecturePillar[] = [
       'Operates in Layer 01 atop shared governance and triage routing, while streaming clinical encounters into Layer 02 for AI-assisted workflows.',
   },
   {
-    id: 'arch-remote',
-    label: 'Remote',
+    id: 'arch-rpm',
+    label: 'RPM',
     tier: 'application',
     targetCategoryId: 'category-02',
     layerConnection:
       'Bridges Layer 03 connected device streams into Layer 01 clinician command centers, routing threshold alerts through Layer 02 intelligence.',
   },
   {
-    id: 'arch-engagement',
-    label: 'Engagement',
+    id: 'arch-engage',
+    label: 'Engage',
     tier: 'application',
     targetCategoryId: 'category-03',
     layerConnection:
@@ -186,84 +131,21 @@ export const PLATFORM_ARCHITECTURE_PILLARS: ArchitecturePillar[] = [
   },
 ];
 
-export const PLATFORM_CATEGORIES: PlatformCategorySummary[] = [
-  {
-    id: 'category-01',
-    number: 'Category 01',
-    shortLabel: 'Care Delivery',
-    title: 'Care Delivery & Clinical Operations',
-    description:
-      'Equips providers and care teams to run daily clinical operations, guide patient journeys, and coordinate multi-provider care.',
-    moduleCountLabel: '14 modules',
-    subgroupCountLabel: '4 subgroups',
-  },
-  {
-    id: 'category-02',
-    number: 'Category 02',
-    shortLabel: 'Remote Monitoring',
-    title: 'Remote Monitoring & Vitals',
-    description:
-      'Extends clinical oversight beyond facility visits by capturing patient vitals and managing threshold alerts for high-risk cohorts.',
-    moduleCountLabel: '3 modules',
-    subgroupCountLabel: '1 subgroup',
-  },
-  {
-    id: 'category-03',
-    number: 'Category 03',
-    shortLabel: 'Engagement',
-    title: 'Engagement, Experience & Wellness',
-    description:
-      'Drives sustained participation and preventive health through targeted programs, lifestyle journeys, and auditable rewards.',
-    moduleCountLabel: '29 modules',
-    subgroupCountLabel: '6 subgroups',
-  },
-  {
-    id: 'category-04',
-    number: 'Category 04',
-    shortLabel: 'Insurance',
-    title: 'Insurance Ecosystem',
-    description:
-      'Supports health insurers with unified member CRM, agent tracking, and end-to-end case resolution across policy lifecycles.',
-    moduleCountLabel: '1 module',
-    subgroupCountLabel: '1 subgroup',
-  },
-  {
-    id: 'category-05',
-    number: 'Category 05',
-    shortLabel: 'Pharma & PSP',
-    title: 'Pharma & Patient Support Ecosystem',
-    description:
-      'Enables pharmaceutical teams to deliver patient support programs spanning disease education and medicine order fulfillment.',
-    moduleCountLabel: '2 modules',
-    subgroupCountLabel: '2 subgroups',
-  },
-  {
-    id: 'category-06',
-    number: 'Category 06',
-    shortLabel: 'Data & AI',
-    title: 'Data, AI & Automation',
-    description:
-      'Consolidates enterprise health records and powers AI capabilities across camera-based vitals, clinical copilots, and medical imaging.',
-    moduleCountLabel: '5 modules',
-    subgroupCountLabel: '3 subgroups',
-  },
-  {
-    id: 'category-07',
-    number: 'Category 07',
-    shortLabel: 'Platform Layer',
-    title: 'Platform & Ecosystem Layer',
-    description:
-      'Provides the API management, third-party device hub, enterprise connectors, and multi-tenant control plane that unite the suite.',
-    moduleCountLabel: '7 modules',
-    subgroupCountLabel: '4 subgroups',
-  },
+export const FOUNDATION_LAYER_ITEMS: string[] = [
+  'Data & AI',
+  'Automation',
+  'APIs',
+  'Devices',
+  'Control',
+  'FHIR / HL7 ready',
+  'Enterprise security',
 ];
 
 export const MODULE_ARCHITECTURE: CategoryArchitectureData[] = [
   {
     id: 'category-01',
     number: 'Category 01',
-    shortLabel: '01 Care Delivery',
+    shortLabel: 'Care',
     title: 'Care Delivery & Clinical Operations',
     description:
       'Fourteen modules across four subgroups covering care management, clinic operations, clinical data migration, and provider referral.',
@@ -377,7 +259,7 @@ export const MODULE_ARCHITECTURE: CategoryArchitectureData[] = [
   {
     id: 'category-02',
     number: 'Category 02',
-    shortLabel: '02 Remote Monitoring',
+    shortLabel: 'RPM',
     title: 'Remote Monitoring & Vitals',
     description:
       'Three RPM Platform modules covering continuous vitals tracking, threshold management, and cohort command.',
@@ -412,7 +294,7 @@ export const MODULE_ARCHITECTURE: CategoryArchitectureData[] = [
   {
     id: 'category-03',
     number: 'Category 03',
-    shortLabel: '03 Engagement',
+    shortLabel: 'Engage',
     title: 'Engagement, Experience & Wellness',
     description:
       'Twenty-nine modules across six subgroups covering engagement platforms, population programs, rewards, preventive lifestyle, corporate health, and messaging.',
@@ -438,7 +320,7 @@ export const MODULE_ARCHITECTURE: CategoryArchitectureData[] = [
             id: 'contentmanagement',
             name: 'ContentManagement',
             description:
-              'Publish the articles, videos and guides members see. Create, organise and schedule clinical and lifestyle content from one library.',
+              'Publish the articles, videos and guides members see. Create, organize and schedule clinical and lifestyle content from one library.',
           },
           {
             id: 'feedback360',
@@ -632,7 +514,7 @@ export const MODULE_ARCHITECTURE: CategoryArchitectureData[] = [
   {
     id: 'category-04',
     number: 'Category 04',
-    shortLabel: '04 Insurance',
+    shortLabel: 'Insurance',
     title: 'Insurance Ecosystem',
     description:
       'Insurance Operations module providing unified member and agent relationship tracking through case resolution.',
@@ -656,7 +538,7 @@ export const MODULE_ARCHITECTURE: CategoryArchitectureData[] = [
   {
     id: 'category-05',
     number: 'Category 05',
-    shortLabel: '05 Pharma & PSP',
+    shortLabel: 'Pharma',
     title: 'Pharma & Patient Support Ecosystem',
     description:
       'Two modules across Pharma Engagement & Acquisition and Pharmacy & ePharmacy workflows.',
@@ -682,7 +564,7 @@ export const MODULE_ARCHITECTURE: CategoryArchitectureData[] = [
           {
             id: 'medicine-order-fulfillment',
             name: 'Medicine Order & Fulfillment',
-            description: 'Order and fulfil medicines.',
+            description: 'Order and fulfill medicines.',
             comingSoon: true,
           },
         ],
@@ -692,7 +574,7 @@ export const MODULE_ARCHITECTURE: CategoryArchitectureData[] = [
   {
     id: 'category-06',
     number: 'Category 06',
-    shortLabel: '06 Data & AI',
+    shortLabel: 'Data & AI',
     title: 'Data, AI & Automation',
     description:
       'Five modules across Data Platforms, AI Engines, and Clinical AI for lakehouse storage, migration, and AI-assisted care.',
@@ -730,7 +612,7 @@ export const MODULE_ARCHITECTURE: CategoryArchitectureData[] = [
             id: 'medigenie',
             name: 'MediGenie',
             description:
-              'An AI copilot for care teams. Ask clinical questions, summarise records and draft notes in seconds.',
+              'An AI copilot for care teams. Ask clinical questions, summarize records and draft notes in seconds.',
           },
         ],
       },
@@ -752,7 +634,7 @@ export const MODULE_ARCHITECTURE: CategoryArchitectureData[] = [
   {
     id: 'category-07',
     number: 'Category 07',
-    shortLabel: '07 Platform Layer',
+    shortLabel: 'Platform',
     title: 'Platform & Ecosystem Layer',
     description:
       'Seven modules across API management, connected devices, enterprise integrations, and platform control.',
@@ -830,6 +712,72 @@ export const MODULE_ARCHITECTURE: CategoryArchitectureData[] = [
   },
 ];
 
+export function getCategoryModuleCounts(category: CategoryArchitectureData) {
+  let total = 0;
+  let available = 0;
+  let comingSoon = 0;
+  for (const subgroup of category.subgroups) {
+    for (const mod of subgroup.modules) {
+      total += 1;
+      if (mod.comingSoon) {
+        comingSoon += 1;
+      } else {
+        available += 1;
+      }
+    }
+  }
+  return {
+    total,
+    available,
+    comingSoon,
+    subgroups: category.subgroups.length,
+  };
+}
+
+export const PLATFORM_CATEGORY_COUNT = MODULE_ARCHITECTURE.length;
+export const PLATFORM_SUBGROUP_COUNT = MODULE_ARCHITECTURE.reduce(
+  (sum, cat) => sum + cat.subgroups.length,
+  0
+);
+export const PLATFORM_TOTAL_MODULES = MODULE_ARCHITECTURE.reduce(
+  (sum, cat) => sum + getCategoryModuleCounts(cat).total,
+  0
+);
+export const PLATFORM_AVAILABLE_MODULES = MODULE_ARCHITECTURE.reduce(
+  (sum, cat) => sum + getCategoryModuleCounts(cat).available,
+  0
+);
+export const PLATFORM_COMING_SOON_MODULES = MODULE_ARCHITECTURE.reduce(
+  (sum, cat) => sum + getCategoryModuleCounts(cat).comingSoon,
+  0
+);
+
+export const PLATFORM_CATEGORIES: PlatformCategorySummary[] =
+  MODULE_ARCHITECTURE.map((cat) => {
+    const counts = getCategoryModuleCounts(cat);
+    return {
+      id: cat.id,
+      number: cat.number,
+      shortLabel: cat.shortLabel,
+      title: cat.title,
+      description: cat.description,
+      moduleCountLabel: `${counts.total} ${counts.total === 1 ? 'module' : 'modules'}`,
+      subgroupCountLabel: `${counts.subgroups} ${counts.subgroups === 1 ? 'subgroup' : 'subgroups'}`,
+    };
+  });
+
+export const APPLICATION_LAYER_ITEMS: ApplicationLayerMetric[] =
+  MODULE_ARCHITECTURE.map((cat) => {
+    const counts = getCategoryModuleCounts(cat);
+    return {
+      id: cat.id,
+      label: cat.shortLabel,
+      countLabel: `${counts.total} ${counts.total === 1 ? 'module' : 'modules'}`,
+      targetCategoryId: cat.id,
+      description: cat.description,
+    };
+  });
+
 export const WHY_CAPABILITIES: CapabilityItem[] = [
   {
     id: 'care-orchestration',
@@ -871,58 +819,58 @@ export const WHY_CAPABILITIES: CapabilityItem[] = [
 
 export const INDUSTRIES: IndustryItem[] = [
   {
-    id: 'insurers',
-    title: 'Insurers',
+    id: 'employers',
+    title: 'Employers',
     description:
-      'Drive member engagement, reduce claims cost, and deliver continuous care across policy lifecycles.',
+      'Healthier, more resilient workforces with measurable business impact.',
     highlights: [
-      'Member engagement at scale',
-      'Chronic care orchestration',
-      'Underwriting signals',
+      'Workforce health programs',
+      'Risk & population insights',
+      'Engagement & habit change',
     ],
   },
   {
     id: 'hospitals-clinics',
-    title: 'Hospitals & Clinics',
+    title: 'Hospitals & Health Systems',
     description:
-      'Extend care beyond the facility with RPM, clinical navigation, and HIS-integrated workflows.',
+      'Extend care beyond hospital walls with connected, continuous care.',
     highlights: [
-      'RPM & post-discharge',
-      'OPD and clinic ops',
-      'HIS / EMR interoperability',
+      'Care coordination & follow-up',
+      'Remote monitoring (RPM)',
+      'Better outcomes & adherence',
+    ],
+  },
+  {
+    id: 'insurers',
+    title: 'Insurers',
+    description:
+      'Drive risk reduction, better member outcomes and operational efficiency.',
+    highlights: [
+      'Preventive health programs',
+      'Member engagement at scale',
+      'Claims and cost optimization',
     ],
   },
   {
     id: 'pharma',
     title: 'Pharma',
     description:
-      'Operate specialty PSPs and PAPs with adherence, access, HCP engagement, and outcome analytics.',
+      'Power patient support programs with real-world engagement and insights.',
     highlights: [
-      'PSP & PAP programs',
-      'Adherence and outcomes',
-      'HCP engagement',
-    ],
-  },
-  {
-    id: 'employers',
-    title: 'Employers / Corporate Wellness',
-    description:
-      'Population-scale wellness with preventive, mental health, and benefits-linked programs.',
-    highlights: [
-      'Preventive wellness',
-      'Mental health support',
-      'Workforce analytics',
+      'Patient support & adherence',
+      'Therapy management',
+      'Real-world program insights',
     ],
   },
   {
     id: 'health-platforms',
-    title: 'Health Platforms / Digital Partners',
+    title: 'Digital Health Partners',
     description:
-      'Compose on GOQii HealthEngage APIs, devices, and data to accelerate digital health products.',
+      'Build, integrate and scale solutions on a secure, API-first health platform.',
     highlights: [
-      'API-first integration',
-      'Device interoperability',
-      'White-label journeys',
+      'APIs & interoperability',
+      'Device & data integration',
+      'Scalable, white-labeled options',
     ],
   },
 ];

@@ -376,7 +376,7 @@ const WHY_BENEFIT_CARDS: WhyBenefitItem[] = [
     id: 'ai-powered-data-driven',
     title: 'AI-Powered & Data-Driven',
     description:
-      'Turn health data into real-time insights, risk prediction and personalised interventions.',
+      'Turn health data into real-time insights, risk prediction and personalized interventions.',
     href: '#category-06',
     icon: Brain,
     renderVisual: () => <AiLaptopVisual />,
@@ -385,16 +385,16 @@ const WHY_BENEFIT_CARDS: WhyBenefitItem[] = [
     id: 'member-centric-engagement',
     title: 'Member-Centric Engagement',
     description:
-      'Drive lasting behaviour change with coaching, programs, challenges and personalised journeys.',
+      'Drive lasting behavior change with coaching, programs, challenges and personalized journeys.',
     href: '#category-03',
     icon: Users,
     renderVisual: () => <MemberPhoneVisual />,
   },
   {
-    id: 'secure-compliant',
-    title: 'Secure & Compliant',
+    id: 'security-governance-ready',
+    title: 'Security & Governance Ready',
     description:
-      'Enterprise-grade security with data privacy, consent management and regulatory readiness.',
+      'Enterprise-grade security architecture with multi-tenant isolation, consent management and auditability.',
     href: '#platform-overview',
     icon: ShieldCheck,
     renderVisual: () => <SecurityShieldVisual />,
@@ -458,7 +458,7 @@ export const WhyGoqiiSection: React.FC = () => {
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#E6F7EE] border border-[#CDECE0]">
             <Star className="w-4 h-4 text-[#059669]" strokeWidth={2} />
             <span className="text-xs sm:text-[13px] font-semibold text-[#0F172A]">
-              Why GOQii HealthEngage
+              Platform Advantages
             </span>
           </div>
 
@@ -473,26 +473,29 @@ export const WhyGoqiiSection: React.FC = () => {
         </div>
 
         {/* Benefits Cards: Horizontal Snap Carousel on Mobile, 3x2 Grid on Tablet/Desktop */}
-        <div className="flex items-center justify-end gap-1.5 text-[11px] font-medium text-[#64748B] mb-2.5 md:hidden">
+        <div
+          data-mobile-only="true"
+          className="flex items-center justify-end gap-1.5 text-[11px] font-medium text-[#64748B] mb-2.5 md:hidden print:hidden"
+        >
           <span>Swipe to explore</span>
           <span aria-hidden="true">→</span>
         </div>
 
-        <div className="flex md:grid md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5 lg:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory scroll-pl-4 sm:scroll-pl-6 -mx-4 px-4 sm:-mx-6 sm:px-6 md:mx-0 md:px-0 pb-4 md:pb-0 no-scrollbar">
+        <div className="flex md:grid md:grid-cols-2 lg:grid-cols-3 print:grid print:grid-cols-2 gap-4 md:gap-5 lg:gap-6 print:gap-4 overflow-x-auto md:overflow-visible print:overflow-visible snap-x snap-mandatory scroll-pl-4 sm:scroll-pl-6 -mx-4 px-4 sm:-mx-6 sm:px-6 md:mx-0 md:px-0 print:mx-0 print:px-0 pb-4 md:pb-0 print:pb-0 no-scrollbar">
           {WHY_BENEFIT_CARDS.map((card) => {
             const Icon = card.icon;
             return (
               <a
                 key={card.id}
                 href={card.href}
-                className="group relative shrink-0 w-[85%] min-[420px]:w-[78%] sm:w-[60%] md:w-auto snap-start bg-white rounded-2xl border border-[#E4ECEF] hover:border-[#2BC48A] shadow-[0_12px_32px_rgba(15,23,42,0.05)] hover:shadow-[0_16px_38px_rgba(5,150,105,0.10)] p-5 sm:p-6 flex flex-col justify-between transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#059669]"
+                className="group relative shrink-0 w-[85%] min-[420px]:w-[78%] sm:w-[60%] md:w-auto print:w-auto snap-start bg-white rounded-2xl border border-[#E4ECEF] hover:border-[#2BC48A] shadow-[0_12px_32px_rgba(15,23,42,0.05)] hover:shadow-[0_16px_38px_rgba(5,150,105,0.10)] p-5 sm:p-6 flex flex-col justify-between transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#059669]"
               >
                 {/* Card Top Header: Mint Square Icon + Title */}
-                <div className="flex items-center gap-3 mb-3.5">
+                <div className="flex items-center gap-3 mb-3.5 min-w-0">
                   <span className="w-10 h-10 rounded-xl bg-[#E8F8F0] border border-[#D2EFE1] text-[#059669] flex items-center justify-center shrink-0 group-hover:bg-[#059669] group-hover:text-white group-hover:border-[#059669] transition-colors">
                     <Icon className="w-5 h-5" strokeWidth={1.85} />
                   </span>
-                  <h3 className="text-[16px] sm:text-[17px] font-bold text-[#0F172A] leading-snug group-hover:text-[#059669] transition-colors">
+                  <h3 className="min-w-0 text-[16px] sm:text-[17px] font-bold text-[#0F172A] leading-snug group-hover:text-[#059669] transition-colors">
                     {card.title}
                   </h3>
                 </div>
@@ -595,7 +598,7 @@ const INDUSTRY_PATH_CARDS: IndustryPathCard[] = [
     highlights: [
       'Preventive health programs',
       'Member engagement at scale',
-      'Claims and cost optimisation',
+      'Claims and cost optimization',
     ],
     iconBg: 'bg-[#FEF6E6]',
     iconColor: 'text-[#EAB308]',
@@ -631,7 +634,7 @@ const INDUSTRY_PATH_CARDS: IndustryPathCard[] = [
     highlights: [
       'APIs & interoperability',
       'Device & data integration',
-      'Scalable, white-labelled options',
+      'Scalable, white-labeled options',
     ],
     iconBg: 'bg-[#F3EEFE]',
     iconColor: 'text-[#7C3AED]',

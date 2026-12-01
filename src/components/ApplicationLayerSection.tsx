@@ -18,12 +18,14 @@ import {
   Users,
 } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
+import {
+  APPLICATION_LAYER_ITEMS,
+  PLATFORM_AVAILABLE_MODULES,
+  PLATFORM_COMING_SOON_MODULES,
+  PLATFORM_SUBGROUP_COUNT,
+} from '../data/platformData';
 
-interface ApplicationTile {
-  id: string;
-  label: string;
-  modulesLabel: string;
-  targetCategoryId: string;
+interface TileVisualStyle {
   icon: React.ComponentType<{ className?: string; strokeWidth?: number }>;
   tileBg: string;
   tileBorder: string;
@@ -31,74 +33,57 @@ interface ApplicationTile {
   iconColor: string;
 }
 
-const APPLICATION_TILES: ApplicationTile[] = [
-  {
-    id: 'care',
-    label: 'Care',
-    modulesLabel: '34 modules',
-    targetCategoryId: 'category-01',
+const TILE_VISUAL_MAP: Record<string, TileVisualStyle> = {
+  'category-01': {
     icon: HeartPulse,
     tileBg: 'bg-[#E9F8F0] hover:bg-[#DFF4E9]',
     tileBorder: 'border-[#CFEFE0] hover:border-[#2BC48A]',
     iconBg: 'bg-[#D1F5E3]',
     iconColor: 'text-[#059669]',
   },
-  {
-    id: 'rpm',
-    label: 'RPM',
-    modulesLabel: '3 modules',
-    targetCategoryId: 'category-02',
+  'category-02': {
     icon: Monitor,
     tileBg: 'bg-[#EBF7FD] hover:bg-[#E0F2FB]',
     tileBorder: 'border-[#CFE9F7] hover:border-[#38BDF8]',
     iconBg: 'bg-[#D6EFFB]',
     iconColor: 'text-[#0284C7]',
   },
-  {
-    id: 'engage',
-    label: 'Engage',
-    modulesLabel: '29 modules',
-    targetCategoryId: 'category-03',
+  'category-03': {
     icon: Users,
     tileBg: 'bg-[#F3EEFE] hover:bg-[#EAE1FD]',
     tileBorder: 'border-[#E2D6FB] hover:border-[#8B5CF6]',
     iconBg: 'bg-[#E5DBFC]',
     iconColor: 'text-[#7C3AED]',
   },
-  {
-    id: 'insurance',
-    label: 'Insurance',
-    modulesLabel: '14 modules',
-    targetCategoryId: 'category-04',
+  'category-04': {
     icon: ShieldCheck,
     tileBg: 'bg-[#FEF6E6] hover:bg-[#FDF0D4]',
     tileBorder: 'border-[#FAE5B8] hover:border-[#F59E0B]',
     iconBg: 'bg-[#FDEBC5]',
     iconColor: 'text-[#D97706]',
   },
-  {
-    id: 'pharma',
-    label: 'Pharma',
-    modulesLabel: '24 modules',
-    targetCategoryId: 'category-05',
+  'category-05': {
     icon: Pill,
     tileBg: 'bg-[#FEEFEE] hover:bg-[#FDE4E3]',
     tileBorder: 'border-[#FAD5D3] hover:border-[#FB7185]',
     iconBg: 'bg-[#FDDCDD]',
     iconColor: 'text-[#E11D48]',
   },
-  {
-    id: 'ai',
-    label: 'AI',
-    modulesLabel: '26 modules',
-    targetCategoryId: 'category-06',
+  'category-06': {
     icon: Brain,
     tileBg: 'bg-[#EEF2FE] hover:bg-[#E2E9FD]',
     tileBorder: 'border-[#D7E0FC] hover:border-[#60A5FA]',
     iconBg: 'bg-[#DDE6FC]',
     iconColor: 'text-[#2563EB]',
   },
-];
+  'category-07': {
+    icon: Layers,
+    tileBg: 'bg-[#ECF9F3] hover:bg-[#E0F5EB]',
+    tileBorder: 'border-[#CCEBD9] hover:border-[#158059]',
+    iconBg: 'bg-[#D6F3E4]',
+    iconColor: 'text-[#158059]',
+  },
+};
 
 interface InfrastructureItem {
   label: string;
@@ -258,32 +243,32 @@ export const ApplicationLayerSection: React.FC = () => {
               connected platform.
             </p>
 
-            {/* Three Horizontal Platform Statistics */}
+            {/* Three Complementary Canonical Platform Metrics */}
             <div className="pt-2 grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#CBD5E1]/70">
               <div className="py-2 sm:py-0 sm:pr-5">
                 <div className="text-2xl sm:text-[26px] font-bold text-[#158059] tabular-nums leading-none">
-                  7
+                  {PLATFORM_AVAILABLE_MODULES}
                 </div>
                 <div className="text-xs font-medium text-[#0F172A] mt-1.5 leading-snug">
-                  Platform categories
+                  Available modules
                 </div>
               </div>
 
               <div className="py-2 sm:py-0 sm:px-5">
                 <div className="text-2xl sm:text-[26px] font-bold text-[#158059] tabular-nums leading-none">
-                  60+
+                  {PLATFORM_COMING_SOON_MODULES}
                 </div>
                 <div className="text-xs font-medium text-[#0F172A] mt-1.5 leading-snug">
-                  Modules &amp; services
+                  Upcoming roadmap
                 </div>
               </div>
 
               <div className="py-2 sm:py-0 sm:pl-5">
-                <div className="text-xl sm:text-[22px] font-bold text-[#158059] leading-none whitespace-nowrap">
-                  FHIR/HL7
+                <div className="text-2xl sm:text-[26px] font-bold text-[#158059] tabular-nums leading-none">
+                  {PLATFORM_SUBGROUP_COUNT}
                 </div>
-                <div className="text-xs font-medium text-[#0F172A] mt-2 leading-snug">
-                  Standards-ready
+                <div className="text-xs font-medium text-[#0F172A] mt-1.5 leading-snug">
+                  Functional subgroups
                 </div>
               </div>
             </div>
@@ -563,8 +548,8 @@ export const ApplicationLayerSection: React.FC = () => {
             </motion.div>
           </div>
 
-          {/* RIGHT: Circular Connected Healthcare Ecosystem */}
-          <div className="md:col-span-6 xl:col-span-1 flex items-center justify-center">
+          {/* RIGHT: Circular Connected Healthcare Ecosystem (All 7 Categories) */}
+          <div className="md:col-span-6 xl:col-span-1 flex flex-col items-center justify-center gap-3">
             <div className="relative w-full max-w-[360px] aspect-[360/340] mx-auto">
               {/* Thin Mint-Green Circular Connection Lines & Small Connection Nodes */}
               <svg
@@ -590,7 +575,7 @@ export const ApplicationLayerSection: React.FC = () => {
                   strokeWidth="1.25"
                   strokeDasharray="4 4"
                 />
-                {/* Radial Spoke Lines to the 6 Capabilities */}
+                {/* Radial Spoke Lines to the 6 Orbiting Domain Nodes */}
                 {[
                   { x: 102, y: 46 },
                   { x: 258, y: 46 },
@@ -616,9 +601,18 @@ export const ApplicationLayerSection: React.FC = () => {
                     />
                   </g>
                 ))}
-                {/* Perimeter Junction Dots */}
+                {/* Vertical connector to Platform Layer 07 foundation node */}
+                <line
+                  x1="180"
+                  y1="226"
+                  x2="180"
+                  y2="340"
+                  stroke="#99E3C2"
+                  strokeWidth="1.25"
+                  strokeDasharray="3 3"
+                />
                 <circle cx="180" cy="42" r="3" fill="#6EE7B7" />
-                <circle cx="180" cy="298" r="3" fill="#6EE7B7" />
+                <circle cx="180" cy="298" r="3.5" fill="#2BC48A" />
               </svg>
 
               {/* Center GOQii HealthEngage Emblem Hub */}
@@ -637,19 +631,19 @@ export const ApplicationLayerSection: React.FC = () => {
                 </span>
               </div>
 
-              {/* Six Orbiting Capability Nodes */}
+              {/* Six Orbiting Domain Capability Nodes */}
               {ECOSYSTEM_ORB_NODES.map((node) => {
                 const Icon = node.icon;
-                const isSelected = highlightedCategory === node.id;
+                const isSelected = highlightedCategory === node.targetCategoryId;
                 return (
                   <a
                     key={node.id}
                     href={`#${node.targetCategoryId}`}
                     onClick={(e) => {
-                      setHighlightedCategory(node.id);
+                      setHighlightedCategory(node.targetCategoryId);
                       handleAnchorScroll(e, node.targetCategoryId);
                     }}
-                    onMouseEnter={() => setHighlightedCategory(node.id)}
+                    onMouseEnter={() => setHighlightedCategory(node.targetCategoryId)}
                     onMouseLeave={() => setHighlightedCategory(null)}
                     className={`absolute ${node.posClass} z-20 w-[84px] min-[400px]:w-[96px] sm:w-[110px] rounded-xl sm:rounded-2xl bg-white/95 backdrop-blur-xs border px-1.5 py-1.5 sm:px-2 sm:py-2 flex flex-col items-center text-center transition-all duration-150 shadow-[0_6px_18px_rgba(15,23,42,0.06)] ${
                       isSelected
@@ -667,6 +661,25 @@ export const ApplicationLayerSection: React.FC = () => {
                 );
               })}
             </div>
+
+            {/* Category 07 Anchored Ecosystem Base Node */}
+            <a
+              href="#category-07"
+              onClick={(e) => {
+                setHighlightedCategory('category-07');
+                handleAnchorScroll(e, 'category-07');
+              }}
+              onMouseEnter={() => setHighlightedCategory('category-07')}
+              onMouseLeave={() => setHighlightedCategory(null)}
+              className={`inline-flex items-center gap-2 rounded-xl bg-white/95 border px-3.5 py-2 text-xs font-semibold text-[#0F172A] shadow-[0_6px_18px_rgba(15,23,42,0.06)] transition-all duration-150 ${
+                highlightedCategory === 'category-07'
+                  ? 'border-[#2BC48A] shadow-[0_8px_24px_rgba(43,196,138,0.18)]'
+                  : 'border-[#DCECE4] hover:border-[#2BC48A]'
+              }`}
+            >
+              <Layers className="w-3.5 h-3.5 text-[#158059] shrink-0" strokeWidth={1.85} />
+              <span>Platform &amp; Ecosystem Layer</span>
+            </a>
           </div>
         </div>
 
@@ -689,32 +702,35 @@ export const ApplicationLayerSection: React.FC = () => {
             </div>
           </div>
 
-          {/* Six Horizontally Aligned Application Category Tiles */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5 sm:gap-4">
-            {APPLICATION_TILES.map((tile) => {
-              const TileIcon = tile.icon;
-              const isHighlighted = highlightedCategory === tile.id;
+          {/* Seven Canonical Application & Platform Category Tiles (Driven by MODULE_ARCHITECTURE) */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 xl:grid-cols-7 gap-3">
+            {APPLICATION_LAYER_ITEMS.map((tile) => {
+              const style =
+                TILE_VISUAL_MAP[tile.targetCategoryId] ||
+                TILE_VISUAL_MAP['category-01'];
+              const TileIcon = style.icon;
+              const isHighlighted = highlightedCategory === tile.targetCategoryId;
               return (
                 <a
                   key={tile.id}
                   href={`#${tile.targetCategoryId}`}
                   onClick={(e) => handleAnchorScroll(e, tile.targetCategoryId)}
-                  className={`group rounded-xl border px-3.5 py-3.5 flex items-center gap-3 transition-all duration-150 ${tile.tileBg} ${tile.tileBorder} ${
+                  className={`group rounded-xl border px-3.5 py-3.5 flex flex-col justify-between gap-2.5 transition-all duration-150 ${style.tileBg} ${style.tileBorder} ${
                     isHighlighted ? 'ring-2 ring-[#2BC48A]/60' : ''
                   }`}
                 >
-                  <span
-                    className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 transition-transform duration-150 group-hover:scale-105 ${tile.iconBg} ${tile.iconColor}`}
-                  >
-                    <TileIcon className="w-4 h-4" strokeWidth={1.85} />
-                  </span>
-                  <div className="min-w-0">
-                    <div className="text-sm font-bold text-[#0F172A] truncate">
-                      {tile.label}
-                    </div>
-                    <div className="text-xs font-medium text-[#475569] tabular-nums truncate">
-                      {tile.modulesLabel}
-                    </div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span
+                      className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 transition-transform duration-150 group-hover:scale-105 ${style.iconBg} ${style.iconColor}`}
+                    >
+                      <TileIcon className="w-4 h-4" strokeWidth={1.85} />
+                    </span>
+                    <span className="text-[11px] font-medium text-[#475569] tabular-nums whitespace-nowrap">
+                      {tile.countLabel}
+                    </span>
+                  </div>
+                  <div className="text-sm font-bold text-[#0F172A] leading-snug">
+                    {tile.label}
                   </div>
                 </a>
               );

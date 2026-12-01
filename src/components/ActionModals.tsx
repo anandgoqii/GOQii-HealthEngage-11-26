@@ -209,14 +209,14 @@ export const ContactModal: React.FC<ContactModalProps> = ({
                   onChange={(e) => setIndustry(e.target.value)}
                   className="w-full px-3.5 py-2.5 text-sm bg-[#F8FAFB] border border-[#E8EDF2] rounded-lg text-[#0F172A] focus:outline-none focus:border-[#2BC48A] focus:bg-white"
                 >
-                  <option value="Insurers">Insurers</option>
-                  <option value="Hospitals & Clinics">Hospitals & Clinics</option>
-                  <option value="Pharma">Pharma</option>
-                  <option value="Employers / Corporate Wellness">
-                    Employers / Corporate Wellness
+                  <option value="Employers">Employers</option>
+                  <option value="Hospitals & Health Systems">
+                    Hospitals &amp; Health Systems
                   </option>
-                  <option value="Health Platforms / Digital Partners">
-                    Health Platforms / Digital Partners
+                  <option value="Insurers">Insurers</option>
+                  <option value="Pharma">Pharma</option>
+                  <option value="Digital Health Partners">
+                    Digital Health Partners
                   </option>
                 </select>
               </div>
@@ -377,7 +377,7 @@ export const ModuleDetailModal: React.FC<ModuleDetailModalProps> = ({
             onClick={() => onRequestBriefing(selected.module.name)}
             className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-[#0F172A] bg-[#2BC48A] hover:bg-[#24B07B] rounded-lg transition-colors cursor-pointer"
           >
-            Request a briefing
+            Request a Briefing
             <ArrowRight className="w-4 h-4" />
           </button>
         </div>

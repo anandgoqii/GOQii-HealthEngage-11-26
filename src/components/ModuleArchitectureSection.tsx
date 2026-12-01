@@ -2,19 +2,20 @@ import React, { useEffect, useMemo, useState } from 'react';
 import {
   ArrowUpRight,
   ChevronRight,
-  Code2,
-  Database,
-  FileCode2,
   Layers,
-  Lock,
   Search,
-  Settings,
-  ShieldCheck,
-  Smartphone,
   X,
 } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
-import { MODULE_ARCHITECTURE, SubgroupData } from '../data/platformData';
+import {
+  getCategoryModuleCounts,
+  MODULE_ARCHITECTURE,
+  PLATFORM_AVAILABLE_MODULES,
+  PLATFORM_CATEGORY_COUNT,
+  PLATFORM_COMING_SOON_MODULES,
+  PLATFORM_TOTAL_MODULES,
+  SubgroupData,
+} from '../data/platformData';
 import {
   CATEGORY_VISUALS,
   getModuleVisual,
@@ -102,16 +103,6 @@ const CATEGORY_PHOTOS: Record<string, { src: string; alt: string }> = {
   },
 };
 
-const BOTTOM_FOUNDATION_ITEMS = [
-  { label: 'Data & AI', icon: Database, targetId: 'category-06' },
-  { label: 'Automation', icon: Settings, targetId: 'category-03' },
-  { label: 'APIs', icon: Code2, targetId: 'category-07' },
-  { label: 'Devices', icon: Smartphone, targetId: 'category-07' },
-  { label: 'Control', icon: ShieldCheck, targetId: 'category-07' },
-  { label: 'FHIR / HL7 ready', icon: FileCode2, targetId: 'category-07' },
-  { label: 'Enterprise security', icon: Lock, targetId: 'category-07' },
-];
-
 function getSubgroupGridClass(count: number): string {
   if (count === 1) return 'grid-cols-1';
   if (count === 2) return 'grid-cols-1 md:grid-cols-2';
@@ -182,10 +173,7 @@ export const ModuleArchitectureSection: React.FC<
     MODULE_ARCHITECTURE.find((c) => c.id === activeCategoryId) ||
     MODULE_ARCHITECTURE[0];
 
-  const activeCategoryModuleCount = activeCategory.subgroups.reduce(
-    (sum, sg) => sum + sg.modules.length,
-    0
-  );
+  const activeCategoryCounts = getCategoryModuleCounts(activeCategory);
 
   // When searching, search across ALL 61 modules across all 7 categories
   const searchResults = useMemo(() => {
@@ -261,27 +249,28 @@ export const ModuleArchitectureSection: React.FC<
       <div className="relative max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Centered Header */}
         <div className="text-center max-w-3xl mx-auto space-y-3 mb-10 lg:mb-12">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EDF7F2] border border-[#D4ECE0]">
-            <Layers
-              className="w-4 h-4 text-[#0F172A] shrink-0"
-              strokeWidth={1.85}
-            />
-            <span className="text-xs sm:text-[13px] font-semibold text-[#0F172A]">
-              Complete Module
-            </span>
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EDF7F2] border border-[#D4ECE0]">
+              <Layers
+                className="w-4 h-4 text-[#0F172A] shrink-0"
+                strokeWidth={1.85}
+              />
+              <span className="text-xs sm:text-[13px] font-semibold text-[#0F172A]">
+                Explore the Module Architecture
+              </span>
+            </div>
+
+            <h2 className="text-[28px] sm:text-[36px] lg:text-[42px] font-bold tracking-[-0.025em] leading-[1.12] text-[#0F172A] text-balance">
+              A Complete, End-to-End
+              <span className="block text-[#059669]">Health Platform</span>
+            </h2>
+
+            <p className="text-sm sm:text-base text-[#334155] leading-[1.68] max-w-2xl mx-auto">
+              Explore all {PLATFORM_TOTAL_MODULES} unique modules (
+              {PLATFORM_AVAILABLE_MODULES} available now,{' '}
+              {PLATFORM_COMING_SOON_MODULES} upcoming) across all{' '}
+              {PLATFORM_CATEGORY_COUNT} integrated platform categories.
+            </p>
           </div>
-
-          <h2 className="text-[28px] sm:text-[36px] lg:text-[42px] font-bold tracking-[-0.025em] leading-[1.12] text-[#0F172A] text-balance">
-            A Complete, End-to-End
-            <span className="block text-[#059669]">Health Platform</span>
-          </h2>
-
-          <p className="text-sm sm:text-base text-[#334155] leading-[1.68] max-w-2xl mx-auto">
-            A modular architecture with 60+ modules across seven integrated
-            categories, designed for scale, interoperability and enterprise
-            needs.
-          </p>
-        </div>
 
         {/* Master-Detail Layout: Left 7 Categories + Right Category & Subgroup/Module Panel */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-start">
@@ -289,7 +278,7 @@ export const ModuleArchitectureSection: React.FC<
           <div
             role="tablist"
             aria-label="Platform module categories"
-            className={`lg:col-span-4 xl:col-span-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5 lg:sticky lg:self-start lg:max-h-[calc(100dvh-2rem)] lg:overflow-y-auto lg:p-1 lg:-m-1 no-scrollbar transition-[top] duration-200 ease-out ${
+            className={`lg:col-span-4 xl:col-span-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5 lg:sticky lg:self-start lg:max-h-[calc(100dvh-2rem)] lg:overflow-y-auto print:static print:max-h-none print:overflow-visible lg:p-1 lg:-m-1 no-scrollbar transition-[top] duration-200 ease-out ${
               isHeaderHidden ? 'lg:top-6' : 'lg:top-[88px]'
             }`}
           >
@@ -327,7 +316,7 @@ export const ModuleArchitectureSection: React.FC<
                       <CatIcon className="w-5 h-5" strokeWidth={1.85} />
                     </span>
                     <span
-                      className={`text-xs sm:text-[13px] font-semibold leading-snug line-clamp-2 ${
+                      className={`text-xs sm:text-[13px] font-semibold leading-snug ${
                         isSelected ? 'text-white' : 'text-[#0F172A]'
                       }`}
                     >
@@ -428,18 +417,24 @@ export const ModuleArchitectureSection: React.FC<
                   <div className="flex items-center divide-x divide-[#E2E8F0] shrink-0">
                     <div className="pr-5">
                       <div className="text-2xl sm:text-3xl font-bold text-[#059669] tabular-nums leading-none">
-                        {activeCategoryModuleCount}
+                        {activeCategoryCounts.total}
                       </div>
                       <div className="text-xs font-medium text-[#0F172A] mt-1">
-                        {activeCategoryModuleCount === 1 ? 'Module' : 'Modules'}
+                        {activeCategoryCounts.total === 1 ? 'Module' : 'Modules'}
+                      </div>
+                      <div className="text-[11px] font-medium text-[#64748B] tabular-nums mt-0.5 whitespace-nowrap">
+                        {activeCategoryCounts.available} available
+                        {activeCategoryCounts.comingSoon > 0
+                          ? ` · ${activeCategoryCounts.comingSoon} upcoming`
+                          : ''}
                       </div>
                     </div>
                     <div className="pl-5">
                       <div className="text-2xl sm:text-3xl font-bold text-[#0F172A] tabular-nums leading-none">
-                        {activeCategory.subgroups.length}
+                        {activeCategoryCounts.subgroups}
                       </div>
                       <div className="text-xs font-medium text-[#0F172A] mt-1">
-                        {activeCategory.subgroups.length === 1
+                        {activeCategoryCounts.subgroups === 1
                           ? 'Subgroup'
                           : 'Subgroups'}
                       </div>
@@ -465,7 +460,7 @@ export const ModuleArchitectureSection: React.FC<
 
               <div className="relative w-full sm:w-72">
                 <label htmlFor="module-arch-search" className="sr-only">
-                  Search all 61 modules
+                  Search all {PLATFORM_TOTAL_MODULES} unique modules
                 </label>
                 <Search
                   className="w-3.5 h-3.5 text-[#64748B] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
@@ -476,7 +471,7 @@ export const ModuleArchitectureSection: React.FC<
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search all 61 modules..."
+                  placeholder={`Search all ${PLATFORM_TOTAL_MODULES} unique modules...`}
                   className="w-full pl-8 pr-8 py-1.5 text-xs bg-[#F8FAFB] border border-[#E2E8F0] rounded-lg text-[#0F172A] placeholder:text-[#64748B] focus:outline-none focus:bg-white focus:border-[#2BC48A] transition-colors"
                 />
                 {searchQuery && (
@@ -536,10 +531,10 @@ export const ModuleArchitectureSection: React.FC<
                               <SgIcon className="w-4 h-4" strokeWidth={1.85} />
                             </span>
                             <div className="min-w-0">
-                              <div className="text-[10px] font-semibold text-[#475569] truncate">
+                              <div className="text-[10px] font-semibold text-[#475569]">
                                 {category.shortLabel}
                               </div>
-                              <div className="text-xs sm:text-[13px] font-bold text-[#0F172A] truncate">
+                              <div className="text-xs sm:text-[13px] font-bold text-[#0F172A] leading-snug">
                                 {subgroup.name}
                               </div>
                             </div>
@@ -578,10 +573,10 @@ export const ModuleArchitectureSection: React.FC<
                                       />
                                     </span>
                                     <div className="min-w-0">
-                                      <div className="text-xs font-semibold text-[#0F172A] group-hover:text-[#059669] transition-colors truncate">
+                                      <div className="text-xs font-semibold text-[#0F172A] group-hover:text-[#059669] transition-colors leading-snug">
                                         {mod.name}
                                       </div>
-                                      <div className="text-[11px] text-[#64748B] line-clamp-2 leading-snug mt-0.5">
+                                      <div className="text-[11px] text-[#64748B] leading-snug mt-0.5">
                                         {mod.description}
                                       </div>
                                       {mod.comingSoon && (
@@ -641,7 +636,7 @@ export const ModuleArchitectureSection: React.FC<
                             <SgIcon className="w-4 h-4" strokeWidth={1.85} />
                           </span>
                           <div className="min-w-0">
-                            <h4 className="text-[13px] font-bold text-[#0F172A] leading-tight truncate">
+                            <h4 className="text-[13px] font-bold text-[#0F172A] leading-tight">
                               {subgroup.name}
                             </h4>
                             <div className="text-[11px] font-medium text-[#475569] tabular-nums mt-0.5">
@@ -694,7 +689,7 @@ export const ModuleArchitectureSection: React.FC<
                                     <div className="text-xs font-semibold text-[#0F172A] group-hover:text-[#059669] transition-colors leading-snug">
                                       {mod.name}
                                     </div>
-                                    <p className="text-[11px] text-[#64748B] leading-snug mt-0.5 line-clamp-2">
+                                    <p className="text-[11px] text-[#64748B] leading-snug mt-0.5">
                                       {mod.description}
                                     </p>
                                     {mod.comingSoon && (
@@ -718,43 +713,6 @@ export const ModuleArchitectureSection: React.FC<
                   })}
                 </motion.div>
               )}
-            </div>
-          </div>
-        </div>
-
-        {/* Bottom Floating Foundation & Platform Services Bar */}
-        <div className="relative z-20 mt-8 lg:mt-10 bg-white/95 backdrop-blur-xs border border-[#E8EDF2] rounded-2xl shadow-[0_12px_36px_rgba(15,23,42,0.06)] px-5 py-4 sm:py-5">
-          <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-5">
-            <div className="flex items-center gap-3 shrink-0">
-              <span className="w-10 h-10 rounded-full bg-[#DCF5EA] border border-[#BCEBD5] flex items-center justify-center text-[#059669] shrink-0">
-                <Layers className="w-5 h-5" strokeWidth={1.85} />
-              </span>
-              <div className="text-sm sm:text-[15px] font-bold text-[#0F172A] leading-tight">
-                Foundation &amp;
-                <span className="block">Platform Services</span>
-              </div>
-            </div>
-
-            <div className="flex flex-wrap xl:flex-nowrap items-center gap-x-4 gap-y-3 xl:gap-x-0 xl:divide-x xl:divide-[#E2E8F0]">
-              {BOTTOM_FOUNDATION_ITEMS.map((item, idx) => {
-                const ItemIcon = item.icon;
-                return (
-                  <button
-                    key={item.label}
-                    type="button"
-                    onClick={() => handleSelectCategory(item.targetId)}
-                    className={`inline-flex items-center gap-1.5 text-xs sm:text-[13px] font-medium text-[#0F172A] hover:text-[#059669] transition-colors whitespace-nowrap xl:pr-3.5 cursor-pointer ${
-                      idx === 0 ? 'xl:pl-0' : 'xl:pl-3.5'
-                    }`}
-                  >
-                    <ItemIcon
-                      className="w-4 h-4 text-[#0F172A] shrink-0"
-                      strokeWidth={1.75}
-                    />
-                    <span>{item.label}</span>
-                  </button>
-                );
-              })}
             </div>
           </div>
         </div>
