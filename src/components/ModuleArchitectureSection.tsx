@@ -496,7 +496,7 @@ export const ModuleArchitectureSection: React.FC<
                       No modules matched &ldquo;{searchQuery}&rdquo;
                     </p>
                     <p className="text-xs text-[#64748B]">
-                      Try searching MediCareManage, RPM, SmartEngage, WellNexus,
+                      Try searching MedicareManage, RPM, SmartEngage, WellNexus,
                       CRM, MediGenie, or API Center.
                     </p>
                     <button

@@ -76,7 +76,7 @@ export const CategoryInterfacePreview: React.FC<CategoryPreviewProps> = ({
             <div className="flex items-center gap-2">
               <CatIcon className="w-4 h-4 text-[#158059]" strokeWidth={1.75} />
               <span className="text-xs font-semibold text-[#0F172A]">
-                MediCareManage · Clinic Operations
+                MedicareManage · Clinic Operations
               </span>
             </div>
             <span className="text-[11px] font-medium text-[#64748B] tabular-nums">
@@ -432,14 +432,14 @@ export const HERO_WORKSPACE_TABS: HeroWorkspaceTab[] = [
     targetId: 'category-01',
     categoryLabel: 'Category 01 · Care Delivery',
     modules: [
-      { id: 'medicaremanage', name: 'MediCareManage' },
+      { id: 'medicaremanage', name: 'MedicareManage' },
       { id: 'carecoordinate', name: 'CareCoordinate' },
       { id: 'clinic', name: 'Clinic' },
       { id: 'carenavigate', name: 'CareNavigate' },
     ],
     headline: 'Clinical Operations & Care Plan Queue',
     rows: [
-      { id: 'medicaremanage', title: 'MediCareManage', meta: 'Longitudinal care plans & case flow', status: 'Active' },
+      { id: 'medicaremanage', title: 'MedicareManage', meta: 'Longitudinal care plans & case flow', status: 'Active' },
       { id: 'carecoordinate', title: 'CareCoordinate', meta: 'Multi-provider task routing', status: 'Active' },
       { id: 'clinic', title: 'Clinic', meta: 'OPD scheduling & documentation', status: 'Active' },
     ],

@@ -158,7 +158,7 @@ export const MODULE_ARCHITECTURE: CategoryArchitectureData[] = [
         modules: [
           {
             id: 'medicaremanage',
-            name: 'MediCareManage',
+            name: 'MedicareManage',
             description: 'Longitudinal care plans and case management.',
           },
           {

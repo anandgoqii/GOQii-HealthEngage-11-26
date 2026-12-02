@@ -147,9 +147,9 @@ const JOURNEY_STAGES: JourneyStage[] = [
     humanSummary:
       'Clinicians, coaches, and care coordinators collaborate on a clear care plan — adjusting guidance, scheduling specialists, or offering one-on-one support.',
     platformRole:
-      'CareCoordinate, MediCareManage, and Coach unify multidisciplinary tasks, referrals, and structured coaching protocols.',
+      'CareCoordinate, MedicareManage, and Coach unify multidisciplinary tasks, referrals, and structured coaching protocols.',
     modules: [
-      { id: 'medicaremanage', name: 'MediCareManage', categoryId: 'category-01' },
+      { id: 'medicaremanage', name: 'MedicareManage', categoryId: 'category-01' },
       { id: 'carecoordinate', name: 'CareCoordinate', categoryId: 'category-01' },
       { id: 'coach', name: 'Coach', categoryId: 'category-01' },
     ],
@@ -157,7 +157,7 @@ const JOURNEY_STAGES: JourneyStage[] = [
       viewTitle: 'Active Care Plan Coordination',
       contextLabel: 'Illustrative · Anonymized',
       entries: [
-        { label: 'MediCareManage', detail: '12-week hypertension & nutrition plan', state: 'In Progress' },
+        { label: 'MedicareManage', detail: '12-week hypertension & nutrition plan', state: 'In Progress' },
         { label: 'CareCoordinate', detail: 'Dietitian + physician task handoff', state: 'Aligned' },
         { label: 'Coach Protocol', detail: 'Bi-weekly habit check-in scheduled', state: 'Booked' },
       ],
